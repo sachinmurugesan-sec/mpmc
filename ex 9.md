@@ -377,7 +377,8 @@ The onboard LED connected to **PB3** turns **ON** when the parking area is full.
 
 ## Simulation Output
 
-![Wokwi simulation and serial monitor output](images/wokwi-simulation.png)
+<img width="1671" height="758" alt="image" src="https://github.com/user-attachments/assets/b8444979-cc8b-4a31-b810-7a716da55bb3" />
+
 
 ---
 
