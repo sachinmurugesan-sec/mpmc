@@ -1,10 +1,8 @@
-# Experiment: Design and Implementation of a Water Level Indicator Using STM32
+## Design and Implementation of a Water Level Indicator Using STM32
 
 ## Aim
 
 To design and implement a **Water Level Indicator using STM32 Nucleo-L031K6** that measures the water level using an analog input and displays the water level as **LOW, MEDIUM, or HIGH** on the Wokwi Serial Monitor.
-
----
 
 ## Components Required
 
@@ -13,8 +11,6 @@ To design and implement a **Water Level Indicator using STM32 Nucleo-L031K6** th
 - Wokwi Simulator
 - Virtual Serial Monitor
 - Connecting wires
-
----
 
 ## Theory
 
@@ -37,8 +33,6 @@ The ADC value is converted into a percentage, and the water level is classified 
 
 The water-level information is displayed on the **Wokwi Serial Monitor** using UART communication.
 
----
-
 ## Pin Configuration
 
 | Component | STM32 Pin | Function |
@@ -48,8 +42,6 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 | Potentiometer GND | GND | Ground |
 | USART2 TX | PA2 | Serial data transmission |
 | USART2 RX | PA15 | Serial data reception |
-
----
 
 ## Block Diagram
 
@@ -80,8 +72,6 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
    Water Level Display
 ~~~
 
----
-
 ## Water Level Classification
 
 | Water Level | Percentage | Indication |
@@ -89,8 +79,6 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 | Low | 0–30% | LOW |
 | Medium | 31–70% | MEDIUM |
 | High | 71–100% | HIGH |
-
----
 
 ## Algorithm
 
@@ -110,10 +98,55 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 14. Wait for one second.
 15. Repeat continuously.
 
----
-
 ## Program
+```
 
+#include "main.h"
+
+/* Relay and water level sensor pins Change these according to your STM32 board */
+
+#define PUMP_RELAY_PIN GPIO_PIN_0 #define PUMP_RELAY_PORT GPIOB
+
+#define LOW_LEVEL_PIN GPIO_PIN_1 #define LOW_LEVEL_PORT GPIOB
+
+#define HIGH_LEVEL_PIN GPIO_PIN_2 #define HIGH_LEVEL_PORT GPIOB
+
+void SystemClock_Config(void); static void MX_GPIO_Init(void);
+
+int main(void) { HAL_Init(); SystemClock_Config(); MX_GPIO_Init();
+
+/* Initially turn OFF pump */
+HAL_GPIO_WritePin(PUMP_RELAY_PORT,
+                  PUMP_RELAY_PIN,
+                  GPIO_PIN_RESET);
+
+while (1)
+{
+    /* Check HIGH level */
+    if (HAL_GPIO_ReadPin(HIGH_LEVEL_PORT, HIGH_LEVEL_PIN)
+        == GPIO_PIN_SET)
+    {
+        /* Tank is full → Pump OFF */
+        HAL_GPIO_WritePin(PUMP_RELAY_PORT,
+                          PUMP_RELAY_PIN,
+                          GPIO_PIN_RESET);
+    }
+
+    /* Check LOW level */
+    else if (HAL_GPIO_ReadPin(LOW_LEVEL_PORT, LOW_LEVEL_PIN)
+             == GPIO_PIN_RESET)
+    {
+        /* Water level is low → Pump ON */
+        HAL_GPIO_WritePin(PUMP_RELAY_PORT,
+                          PUMP_RELAY_PIN,
+                          GPIO_PIN_SET);
+    }
+
+    HAL_Delay(100);
+}
+}
+
+```
 
 ## Circuit Connections
 
@@ -156,8 +189,6 @@ GND  ---| GND                |
        Wokwi Serial Monitor
 ~~~
 
----
-
 ## Procedure
 
 1. Open **Wokwi**.
@@ -173,9 +204,8 @@ GND  ---| GND                |
 11. Rotate the potentiometer to simulate different water levels.
 12. Observe the ADC value, water-level percentage, and water-level status.
 
----
-
 ## Expected Output
+<img width="1035" height="806" alt="water_level_indicator" src="https://github.com/user-attachments/assets/7e2b0f3a-965d-4439-9f54-d24f94a18d47" />
 
 ### Low Water Level
 
@@ -201,8 +231,6 @@ Water Level: 85%
 Status: HIGH
 ~~~
 
----
-
 ## Working
 
 The potentiometer produces an analog voltage that represents the water level in the tank.
@@ -220,8 +248,6 @@ The STM32 then classifies the water level as:
 - **71–100% → HIGH**
 
 The ADC value, percentage, and water-level status are transmitted through **USART2** and displayed on the **Wokwi Serial Monitor**.
-
----
 
 ## Result
 
