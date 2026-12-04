@@ -205,7 +205,7 @@ GND  ---| GND                |
 12. Observe the ADC value, water-level percentage, and water-level status.
 
 ## Expected Output
-<img width="1035" height="806" alt="water_level_indicator" src="https://github.com/user-attachments/assets/7e2b0f3a-965d-4439-9f54-d24f94a18d47" />
+<img width="1098" height="683" alt="WATER LEVEL " src="https://github.com/user-attachments/assets/0ab305f3-4778-4aae-b6e3-0e6c5986fe81" />
 
 ### Low Water Level
 
